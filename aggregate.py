@@ -1,6 +1,6 @@
-#Reflection 
-#Reflection
-#Reflection
+#Reflection 1: Yes they can tell the data. 
+#Reflection 2: 
+#Reflection 3: 
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
@@ -10,7 +10,7 @@ df = pd.read_csv("data/clean_sales.csv", parse_dates= ["order_date"])
 
 
 print(df.groupby("region")["revenue"].sum().reset_index())
-print(df.groupby("region")["revenue"].sum().reset_index())
+
 df["month"] = df["order_date"].dt.month
 
 print(df.info())
@@ -34,7 +34,7 @@ plt.title("Total Revenue by Region")
 plt.ylabel("Revenue ($)")
 plt.tight_layout()
 plt.savefig("charts/q1_revenue_by_region.png")
-
+plt.show()
 monthly = df.groupby("month")['revenue'].sum().reset_index()
 
 
@@ -63,6 +63,22 @@ print("Mean order size:" + str(df["revenue"].mean()))
 print("Median order size:" + str(df["revenue"].median()))
 
 #Exercise 4
+
+monthly_revenue = df.groupby("month")["revenue"].sum().reset_index()
+
+plt.figure(figsize=(10, 6))
+plt.plot(monthly_revenue["month"], monthly_revenue["revenue"],
+         marker="o", color="blue")
+
+plt.title("Total Revenue by Month")
+plt.xlabel("Month")
+plt.ylabel("Revenue ($)")
+plt.xticks(range(1, 13))
+plt.tight_layout()
+plt.savefig("charts/q4_custom.png")
+plt.show()
+plt.close()
+
 plt.figure(figsize=(10, 6))
 sns.histplot(df["revenue"], bins=20, color="#00FF00")
 plt.title("Order Size Distribution")
@@ -71,3 +87,33 @@ plt.ylabel("Frequency")
 plt.savefig("charts/q3_order_size_distribution.png")
 plt.show()
 
+#Exercise 5
+
+region_summary = df.groupby("region").agg(total_revenue = ("revenue", "sum"), 
+                                           total_orders = ("order_id", "count"))
+
+print(region_summary)
+region_summary["aov"] = (region_summary["total_revenue"] / region_summary["total_orders"])
+
+print(region_summary)
+
+#Exercise 6 
+
+
+#Chart 1: Total Revenue by Region
+#Which region has the highest total revenue?
+plt.bar(by_region["region"], by_region["revenue"])
+plt.title("Total Revenue by Region")
+plt.show()
+
+
+#Chart 2: Monthly Revenue
+#Which month has the highest revenue?
+plt.plot(monthly["month"], monthly["revenue"])
+plt.title("Monthly Revenue")
+plt.show()
+
+#Chart 3: Order Size Distribution
+plt.hist(df["revenue"])
+plt.title("Order Size Distribution")
+plt.show()
