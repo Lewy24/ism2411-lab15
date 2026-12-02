@@ -3,7 +3,9 @@
 #Reflection
 import pandas as pd
 import matplotlib.pyplot as plt
+import seaborn as sns
 
+#Exercise 1
 df = pd.read_csv("data/clean_sales.csv", parse_dates= ["order_date"])
 
 
@@ -36,7 +38,7 @@ plt.savefig("charts/q1_revenue_by_region.png")
 monthly = df.groupby("month")['revenue'].sum().reset_index()
 
 
-print("---Exercise 2---")
+#Exercise 2
 
 
 plt.plot(monthly["month"], monthly["revenue"],
@@ -48,5 +50,24 @@ plt.tight_layout()
 plt.savefig("charts/q2_monthly_revenue.png")
 plt.show()
 
-print("---Exercise 3---")
+#Exercise 3
+plt.figure(figsize=(10, 6))
+plt.hist(df["revenue"], bins=20, color="#00FF00")
+plt.title("Order Size Distribution")
+plt.xlabel("Revenue ($)")
+plt.ylabel("Frequency")
+plt.savefig("charts/q3_order_size_distribution.png")
+plt.show()
+
+print("Mean order size:" + str(df["revenue"].mean()))
+print("Median order size:" + str(df["revenue"].median()))
+
+#Exercise 4
+plt.figure(figsize=(10, 6))
+sns.histplot(df["revenue"], bins=20, color="#00FF00")
+plt.title("Order Size Distribution")
+plt.xlabel("Revenue ($)")
+plt.ylabel("Frequency")
+plt.savefig("charts/q3_order_size_distribution.png")
+plt.show()
 
